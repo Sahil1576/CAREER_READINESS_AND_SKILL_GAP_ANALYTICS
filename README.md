@@ -85,9 +85,9 @@ Then open `frontend/index.html` directly in your browser. Full steps: [docs/setu
 
 **CareerLens AI — Career Readiness and Skill Gap Analytics** is a college project developed collaboratively by three students:
 
-1. **Yash Danej**
+1. **Yash Danej** — yashdanej07@gmail.com
 2. **Sahil Katve** — [GitHub](https://github.com/Sahil1576) · [LinkedIn](https://linkedin.com/in/sahilkatve)
-3. **Akshar Makwane**
+3. **Akshar Makwane** — [GitHub](https://github.com/makwaneakshar-bit) · [LinkedIn](https://linkedin.com/in/akshar-makwane)
 
 All three students are credited as project contributors. This project represents their joint effort in building an AI-powered career readiness and skill gap analysis application.
 
