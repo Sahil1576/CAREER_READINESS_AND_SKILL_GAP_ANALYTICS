@@ -1,0 +1,346 @@
+{
+  "Machine Learning": [
+    "ML",
+    "machine-learning"
+  ],
+  "Deep Learning": [
+    "DL"
+  ],
+  "Natural Language Processing": [
+    "NLP",
+    "Natural Language Processing (NLP)"
+  ],
+  "Generative AI": [
+    "GenAI",
+    "Gen AI"
+  ],
+  "Large Language Models": [
+    "LLM",
+    "LLMs",
+    "Large Language Model"
+  ],
+  "Retrieval-Augmented Generation": [
+    "RAG",
+    "Retrieval Augmented Generation"
+  ],
+  "Model Context Protocol": [
+    "MCP"
+  ],
+  "Exploratory Data Analysis": [
+    "EDA"
+  ],
+  "Principal Component Analysis": [
+    "PCA"
+  ],
+  "Support Vector Machines": [
+    "SVM",
+    "Support Vector Machine"
+  ],
+  "K-Nearest Neighbors": [
+    "KNN",
+    "K Nearest Neighbours"
+  ],
+  "Convolutional Neural Networks": [
+    "CNN",
+    "CNNs"
+  ],
+  "Recurrent Neural Networks": [
+    "RNN",
+    "RNNs"
+  ],
+  "Artificial Neural Networks": [
+    "ANN",
+    "ANNs"
+  ],
+  "Generative Adversarial Networks": [
+    "GAN",
+    "GANs"
+  ],
+  "Optical Character Recognition": [
+    "OCR"
+  ],
+  "Named Entity Recognition": [
+    "NER"
+  ],
+  "Object-Oriented Programming": [
+    "OOP"
+  ],
+  "Infrastructure as Code": [
+    "IaC"
+  ],
+  "Site Reliability Engineering": [
+    "SRE"
+  ],
+  "CI/CD": [
+    "CICD",
+    "CI CD",
+    "Continuous Integration/Continuous Delivery"
+  ],
+  "Kubernetes": [
+    "K8s"
+  ],
+  "Amazon Web Services": [
+    "AWS"
+  ],
+  "Google Cloud Platform": [
+    "GCP",
+    "Google Cloud"
+  ],
+  "Microsoft Azure": [
+    "Azure"
+  ],
+  "PostgreSQL": [
+    "Postgres",
+    "Postgre"
+  ],
+  "Microsoft SQL Server": [
+    "MSSQL",
+    "MS SQL Server",
+    "SQL Server"
+  ],
+  "JavaScript": [
+    "JS",
+    "ECMAScript"
+  ],
+  "TypeScript": [
+    "TS"
+  ],
+  "Python": [
+    "Python3",
+    "Python 3"
+  ],
+  "React.js": [
+    "React",
+    "ReactJS"
+  ],
+  "Next.js": [
+    "NextJS",
+    "Next"
+  ],
+  "Vue.js": [
+    "Vue",
+    "VueJS"
+  ],
+  "Node.js": [
+    "Node",
+    "NodeJS"
+  ],
+  "Express.js": [
+    "Express",
+    "ExpressJS"
+  ],
+  "Scikit-learn": [
+    "sklearn",
+    "scikit learn"
+  ],
+  "PyTorch": [
+    "torch"
+  ],
+  "TensorFlow": [
+    "TF"
+  ],
+  "OpenCV": [
+    "cv2"
+  ],
+  "Hugging Face": [
+    "HuggingFace"
+  ],
+  "LangChain": [
+    "Lang Chain"
+  ],
+  "MLflow": [
+    "ML Flow"
+  ],
+  "Docker Compose": [
+    "docker-compose"
+  ],
+  "Power BI": [
+    "PowerBI",
+    "Microsoft Power BI"
+  ],
+  "Microsoft Excel": [
+    "MS Excel",
+    "Excel"
+  ],
+  "Microsoft Word": [
+    "MS Word",
+    "Word (Microsoft Office)"
+  ],
+  "Microsoft PowerPoint": [
+    "MS PowerPoint",
+    "PowerPoint"
+  ],
+  "Search Engine Optimization": [
+    "SEO"
+  ],
+  "Search Engine Marketing": [
+    "SEM"
+  ],
+  "Customer Relationship Management": [
+    "CRM"
+  ],
+  "Applicant Tracking Systems": [
+    "ATS",
+    "Applicant Tracking System"
+  ],
+  "Human Resource Management": [
+    "HRM"
+  ],
+  "Building Information Modeling": [
+    "BIM"
+  ],
+  "Finite Element Analysis": [
+    "FEA"
+  ],
+  "Computational Fluid Dynamics": [
+    "CFD"
+  ],
+  "Electronic Health Records": [
+    "EHR"
+  ],
+  "Electronic Medical Records": [
+    "EMR"
+  ],
+  "GraphQL": [
+    "Graph QL"
+  ],
+  "Test-Driven Development": [
+    "TDD"
+  ],
+  "Behavior-Driven Development": [
+    "BDD"
+  ],
+  "Apache Spark": [
+    "Spark"
+  ],
+  "PySpark": [
+    "Python Spark"
+  ],
+  "Apache Airflow": [
+    "Airflow"
+  ],
+  "Gradient Boosting": [
+    "GBM"
+  ],
+  "F1 Score": [
+    "F1",
+    "F1-score"
+  ],
+  "Precision-Recall Curve": [
+    "PR Curve"
+  ],
+  "Multi-Factor Authentication": [
+    "MFA",
+    "2FA"
+  ],
+  "Identity and Access Management": [
+    "IAM"
+  ],
+  "OpenTelemetry": [
+    "OTel"
+  ],
+  "Prometheus": [
+    "Prom"
+  ],
+  "Grafana": [
+    "Grafana OSS"
+  ],
+  "Linux Administration": [
+    "Linux Admin"
+  ],
+  "Hyperparameter Tuning": [
+    "Hyperparameter Optimization",
+    "HPO"
+  ],
+  "Cross Validation": [
+    "Cross-Validation",
+    "CV (cross validation)"
+  ],
+  "One-Hot Encoding": [
+    "OHE"
+  ],
+  "Random Forest": [
+    "RF (Random Forest)"
+  ],
+  "Logistic Regression": [
+    "LogReg"
+  ],
+  "Linear Regression": [
+    "LinReg"
+  ],
+  "Data Visualization": [
+    "Data Viz"
+  ],
+  "Data Engineering": [
+    "DE (Data Engineering)"
+  ],
+  "Business Intelligence": [
+    "BI"
+  ],
+  "Quality Assurance": [
+    "QA"
+  ],
+  "Quality Control": [
+    "QC"
+  ],
+  "Project Management": [
+    "PM (Project Management)"
+  ],
+  "Product Management": [
+    "PM (Product Management)"
+  ],
+  "Microsoft 365": [
+    "M365",
+    "Office 365"
+  ],
+  "AWS SageMaker": [
+    "Amazon SageMaker"
+  ],
+  "Google BigQuery": [
+    "BigQuery"
+  ],
+  "Amazon Redshift": [
+    "Redshift"
+  ],
+  "Google Kubernetes Engine": [
+    "GKE"
+  ],
+  "Azure Kubernetes Service": [
+    "AKS"
+  ],
+  "AWS EKS": [
+    "Amazon EKS"
+  ],
+  "REST API Development": [
+    "RESTful API Development",
+    "REST APIs"
+  ],
+  "Structured Outputs": [
+    "Structured Output"
+  ],
+  "Vector Databases": [
+    "Vector DB",
+    "Vector DBs"
+  ],
+  "Artificial Intelligence": [
+    "AI"
+  ],
+  "NumPy": [
+    "numpy"
+  ],
+  "Pandas": [
+    "pandas"
+  ],
+  "Continuous Integration": [
+    "CI"
+  ],
+  "Continuous Deployment": [
+    "CD"
+  ],
+  "User Experience Design": [
+    "UX Design"
+  ],
+  "User Interface Design": [
+    "UI Design"
+  ]
+}

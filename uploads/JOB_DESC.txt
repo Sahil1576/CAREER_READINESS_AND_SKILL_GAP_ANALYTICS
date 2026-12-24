@@ -1,0 +1,86 @@
+Company: TechNova Solutions
+        Job Title: Machine Learning Engineer
+        Location: Bengaluru, India (Hybrid)
+        Experience Required: 2-4 Years
+        Employment Type: Full-Time
+
+        About the Role
+
+        We are looking for a skilled and motivated Machine Learning Engineer to join our AI and Data Science team. The ideal candidate should have strong experience in Python, Machine Learning, Data Science, and MLOps.
+
+        You will be responsible for developing, training, evaluating, and deploying machine learning models to solve real-world business problems.
+
+        Key Responsibilities
+        Design, develop, and maintain end-to-end Machine Learning pipelines.
+        Perform Data Cleaning, Data Preprocessing, Exploratory Data Analysis, and Feature Engineering.
+        Build and optimize Machine Learning models using Scikit-learn, XGBoost, LightGBM, and Random Forest.
+        Perform Hyperparameter Tuning using GridSearchCV, RandomizedSearchCV, and Optuna.
+        Evaluate models using Accuracy, Precision, Recall, F1 Score, and ROC AUC.
+        Track experiments and manage model versions using MLflow.
+        Develop REST APIs using FastAPI for model inference.
+        Containerize ML applications using Docker.
+        Deploy Machine Learning models on AWS or Microsoft Azure.
+        Implement CI/CD pipelines using GitHub Actions.
+        Monitor deployed models for Data Drift and Model Performance.
+        Collaborate with Data Scientists, Data Engineers, and Software Developers.
+
+        Required Technical Skills
+        Python
+        Machine Learning
+        Data Science
+        Scikit-learn
+        Pandas
+        NumPy
+        XGBoost
+        Random Forest
+        LightGBM
+        Feature Engineering
+        Data Preprocessing
+        Exploratory Data Analysis
+        SQL
+        PostgreSQL
+        MLflow
+        FastAPI
+        REST API
+        Docker
+        Git
+        GitHub
+        AWS
+        Model Deployment
+        Model Evaluation
+        Hyperparameter Tuning
+        CI/CD
+        Preferred Skills
+        Kubernetes
+        Apache Airflow
+        DVC
+        TensorFlow
+        PyTorch
+        Deep Learning
+        AWS SageMaker
+        Azure Machine Learning
+        Prometheus
+        Grafana
+        Model Monitoring
+        Data Drift Detection
+        MLOps
+        Linux
+        GitHub Actions
+        Soft Skills
+        Problem Solving
+        Analytical Thinking
+        Communication
+        Teamwork
+        Collaboration
+        Time Management
+        Critical Thinking
+        Adaptability
+        Educational Qualifications
+        Bachelor's degree in Computer Science, Information Technology, Artificial Intelligence, Data Science, or a related field.
+        Strong understanding of Statistics, Probability, and Machine Learning algorithms.
+        What We Offer
+        Competitive salary package
+        Flexible working environment
+        Opportunities to work on AI/ML projects
+        Professional development opportunities
+        Collaborative engineering team

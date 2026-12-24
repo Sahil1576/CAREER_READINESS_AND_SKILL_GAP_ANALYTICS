@@ -1,0 +1,16 @@
+python-dotenv
+langchain
+
+langchain-core
+langchain-community
+
+langchain-mistralai
+langchain-groq
+
+fastapi
+uvicorn
+nltk
+scikit-learn
+
+pymupdf
+docx2txt

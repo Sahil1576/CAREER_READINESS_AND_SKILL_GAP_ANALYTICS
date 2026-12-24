@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="AI-powered resume analysis, job matching and personalized skill gap recommendations."
+    >
+
+    <title>CareerLens AI | Career Readiness & Skill Gap Analytics</title>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="container nav-content">
+
+            <a href="#" class="brand">
+                <div class="brand-icon">C</div>
+
+                <div class="brand-name">
+                    CareerLens <span>AI</span>
+                </div>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#privacy">Privacy</a>
+                <a href="http://127.0.0.1:8000/docs" target="_blank" rel="noopener noreferrer">API Docs ↗</a>
+            </nav>
+
+            <a href="#analyzer" class="nav-button">
+                Analyze Resume
+                <span>↗</span>
+            </a>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <div class="container hero-content">
+
+                <div class="hero-badge">
+                    <span class="status-dot"></span>
+                    AI-POWERED CAREER INTELLIGENCE
+                </div>
+
+                <h1>
+                    Understand Your Skills.
+                    <br>
+                    <span>Unlock Your Potential.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover how well your resume aligns with your
+                    dream job. Identify missing skills, understand
+                    your strengths, and receive personalized
+                    AI-powered career recommendations.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#analyzer" class="primary-button">
+                        Analyze My Resume
+                        <span>→</span>
+                    </a>
+
+                    <a href="#how-it-works" class="secondary-button">
+                        Explore How It Works
+                    </a>
+
+                </div>
+
+                <div class="hero-trust">
+
+                    <div class="trust-item">
+                        <span class="trust-icon">✓</span>
+                        Skill Gap Detection
+                    </div>
+
+                    <div class="trust-item">
+                        <span class="trust-icon">✓</span>
+                        AI Recommendations
+                    </div>
+
+                    <div class="trust-item">
+                        <span class="trust-icon">✓</span>
+                        Resume & JD Matching
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Analyzer Section -->
+        <section id="analyzer" class="analyzer-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div class="section-tag">
+                        CAREER ANALYZER
+                    </div>
+
+                    <h2>
+                        Your Next Career Move
+                        <span>Starts Here</span>
+                    </h2>
+
+                    <p>
+                        Upload your resume and provide a job description.
+                        Our analysis engine will evaluate your skills,
+                        identify gaps, and generate actionable insights.
+                    </p>
+
+                </div>
+
+
+                <div class="analyzer-card">
+
+                    <div class="analyzer-header">
+
+                        <div class="analyzer-header-icon">
+                            ✦
+                        </div>
+
+                        <div>
+                            <h3>Resume & Job Match Analysis</h3>
+
+                            <p>
+                                Complete both steps to generate your
+                                personalized career report.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <form id="analysisForm">
+
+                        <div class="form-grid">
+
+                            <!-- Resume Upload -->
+                            <div class="form-section">
+
+                                <div class="field-heading">
+
+                                    <div class="step-number">01</div>
+
+                                    <div>
+                                        <h4>Upload Your Resume</h4>
+                                        <p>
+                                            Let us understand your
+                                            experience and skills.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+
+                                <div
+                                    class="upload-area"
+                                    id="uploadArea"
+                                    tabindex="0"
+                                    role="button"
+                                    aria-label="Choose resume file"
+                                >
+
+                                    <input
+                                        type="file"
+                                        id="resumeFile"
+                                        name="resume"
+                                        accept=".pdf,.docx"
+                                        hidden
+                                    >
+
+                                    <div class="upload-icon">
+                                        ↑
+                                    </div>
+
+                                    <h4>
+                                        Drag & drop your resume
+                                    </h4>
+
+                                    <p>
+                                        or <span>browse files</span>
+                                        from your device
+                                    </p>
+
+                                    <div class="upload-format">
+                                        PDF or DOCX • Maximum 5 MB
+                                    </div>
+
+                                </div>
+
+
+                                <div
+                                    class="file-preview hidden"
+                                    id="filePreview"
+                                >
+
+                                    <div class="file-icon">
+                                        📄
+                                    </div>
+
+                                    <div class="file-details">
+                                        <strong id="fileName"></strong>
+                                        <span id="fileSize"></span>
+                                    </div>
+
+                                    <button
+                                        type="button"
+                                        id="removeFile"
+                                        class="remove-file"
+                                        aria-label="Remove selected file"
+                                    >
+                                        ×
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Job Description -->
+                            <div class="form-section">
+
+                                <div class="field-heading">
+
+                                    <div class="step-number">02</div>
+
+                                    <div>
+                                        <h4>Job Description</h4>
+                                        <p>
+                                            Paste the role you want
+                                            to evaluate yourself against.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="textarea-wrapper">
+
+                                    <textarea
+                                        id="jobDescription"
+                                        name="jd_text"
+                                        placeholder="Paste the complete job description here...
+
+Example:
+
+We are looking for a Machine Learning Engineer with experience in Python, SQL, Scikit-learn, Docker, AWS, and MLflow..."
+                                        required
+                                    ></textarea>
+
+                                    <div class="textarea-footer">
+
+                                        <span>
+                                            Include required skills,
+                                            experience and responsibilities
+                                        </span>
+
+                                        <span id="characterCount">
+                                            0 characters
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-footer">
+
+                            <div class="privacy-note">
+                                <span>◇</span>
+
+                                <p>
+                                    Your resume is processed for career
+                                    analysis. Avoid uploading sensitive
+                                    information that is not needed.
+                                </p>
+                            </div>
+
+
+                            <button
+                                type="submit"
+                                class="analyze-button"
+                                id="analyzeButton"
+                            >
+
+                                <span id="buttonText">
+                                    Generate Career Analysis
+                                </span>
+
+                                <span id="buttonArrow">
+                                    →
+                                </span>
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Loading -->
+                <div
+                    id="loadingSection"
+                    class="loading-section hidden"
+                    role="status"
+                    aria-live="polite"
+                >
+
+                    <div class="loading-spinner"></div>
+
+                    <h3>Analyzing Your Career Profile</h3>
+
+                    <p>
+                        Evaluating resume content, matching skills,
+                        and generating AI-powered recommendations.
+                    </p>
+
+                </div>
+
+
+                <!-- Error -->
+                <div
+                    id="errorMessage"
+                    class="error-message hidden"
+                    role="alert"
+                ></div>
+
+
+                <!-- Results -->
+                <section
+                    id="resultsSection"
+                    class="results-section hidden"
+                    aria-live="polite"
+                >
+
+                    <div class="results-header">
+
+                        <div>
+
+                            <div class="section-tag">
+                                ANALYSIS COMPLETE
+                            </div>
+
+                            <h2>Your Career Analysis Report</h2>
+
+                            <p>
+                                Explore your personalized insights
+                                and career recommendations.
+                            </p>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            id="newAnalysis"
+                            class="secondary-button"
+                        >
+                            New Analysis
+                        </button>
+
+                    </div>
+
+
+                    <div class="result-card">
+
+                        <div class="result-card-header">
+
+                            <div class="result-icon">✦</div>
+
+                            <h3>AI Career Insights</h3>
+
+                        </div>
+
+                        <div id="analysisResult"></div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+        <!-- Features -->
+        <section id="features" class="features-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div class="section-tag">
+                        PLATFORM CAPABILITIES
+                    </div>
+
+                    <h2>
+                        Everything You Need to
+                        <span>Grow Your Career</span>
+                    </h2>
+
+                    <p>
+                        Transform your resume into meaningful
+                        career insights using intelligent analysis.
+                    </p>
+
+                </div>
+
+
+                <div class="features-grid">
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon blue">
+                            ◎
+                        </div>
+
+                        <h3>Resume Intelligence</h3>
+
+                        <p>
+                            Analyze your resume to identify technical
+                            skills, professional experience, and
+                            relevant qualifications.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon purple">
+                            ◈
+                        </div>
+
+                        <h3>Skill Gap Analysis</h3>
+
+                        <p>
+                            Compare your existing skills with job
+                            requirements and discover important
+                            skills you may need to develop.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon green">
+                            ≋
+                        </div>
+
+                        <h3>Job Compatibility</h3>
+
+                        <p>
+                            Understand how closely your resume
+                            aligns with a target job description
+                            using text similarity analysis.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon orange">
+                            ✧
+                        </div>
+
+                        <h3>AI Recommendations</h3>
+
+                        <p>
+                            Receive personalized suggestions
+                            for improving skills, strengthening
+                            your resume, and preparing for roles.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon cyan">
+                            ⌘
+                        </div>
+
+                        <h3>Skill Matching</h3>
+
+                        <p>
+                            Identify matching and missing skills
+                            using a structured skill dictionary
+                            and automated extraction.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature-card">
+
+                        <div class="feature-icon pink">
+                            ↗
+                        </div>
+
+                        <h3>Career Readiness</h3>
+
+                        <p>
+                            Get a clearer understanding of your
+                            strengths and areas for improvement
+                            before applying for your next role.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- How It Works -->
+        <section id="how-it-works" class="process-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div class="section-tag">
+                        SIMPLE PROCESS
+                    </div>
+
+                    <h2>
+                        How <span>CareerLens AI</span> Works
+                    </h2>
+
+                    <p>
+                        From resume upload to personalized
+                        career insights in a simple workflow.
+                    </p>
+
+                </div>
+
+
+                <div class="process-grid">
+
+                    <div class="process-card">
+
+                        <div class="process-number">01</div>
+
+                        <h3>Upload Resume</h3>
+
+                        <p>
+                            Upload your resume in PDF or DOCX
+                            format for text extraction.
+                        </p>
+
+                    </div>
+
+
+                    <div class="process-card">
+
+                        <div class="process-number">02</div>
+
+                        <h3>Provide Job Details</h3>
+
+                        <p>
+                            Paste the job description containing
+                            responsibilities and required skills.
+                        </p>
+
+                    </div>
+
+
+                    <div class="process-card">
+
+                        <div class="process-number">03</div>
+
+                        <h3>Intelligent Analysis</h3>
+
+                        <p>
+                            The system extracts skills, calculates
+                            matching scores, and identifies gaps.
+                        </p>
+
+                    </div>
+
+
+                    <div class="process-card">
+
+                        <div class="process-number">04</div>
+
+                        <h3>Receive AI Insights</h3>
+
+                        <p>
+                            Get an AI-generated summary with
+                            actionable recommendations.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Privacy -->
+        <section id="privacy" class="privacy-section">
+
+            <div class="container">
+
+                <div class="privacy-card">
+
+                    <div class="privacy-content">
+
+                        <div class="section-tag">
+                            PRIVACY-AWARE ANALYSIS
+                        </div>
+
+                        <h2>
+                            Your Career Data
+                            <span>Deserves Care</span>
+                        </h2>
+
+                        <p>
+                            CareerLens AI focuses on job-relevant
+                            information such as skills, experience,
+                            education, and projects.
+                        </p>
+
+                        <ul>
+
+                            <li>
+                                Resume text is prepared for
+                                career analysis.
+                            </li>
+
+                            <li>
+                                Personal details can be filtered
+                                before AI processing.
+                            </li>
+
+                            <li>
+                                Uploaded resume files are temporarily
+                                processed by the API.
+                            </li>
+
+                            <li>
+                                The goal is to provide career insights,
+                                not evaluate personal identity.
+                            </li>
+
+                        </ul>
+
+                        <p class="privacy-disclaimer">
+                            Important: Automated personal-information
+                            removal may not detect every identifier.
+                            Review your resume before uploading.
+                            AI processing may involve an external
+                            model provider.
+                        </p>
+
+                    </div>
+
+                    <div class="privacy-visual">
+
+                        <div class="privacy-symbol">
+                            ◇
+                        </div>
+
+                        <h3>Skills First</h3>
+
+                        <p>
+                            Focused on professional growth
+                            and career development.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <div>
+
+                <div class="brand-name">
+                    CareerLens <span>AI</span>
+                </div>
+
+                <p>
+                    Career Readiness & Skill Gap Analytics
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#privacy">Privacy</a>
+                <a href="http://127.0.0.1:8000/docs" target="_blank" rel="noopener noreferrer">API Docs ↗</a>
+
+            </div>
+
+        </div>
+
+        <div class="container footer-bottom">
+
+            <p>
+                Built for smarter career decisions.
+            </p>
+
+            <p>
+                AI-powered insights for professional growth.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <script src="./script.js"></script>
+
+</body>
+</html>
