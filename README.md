@@ -81,8 +81,15 @@ Then open `frontend/index.html` directly in your browser. Full steps: [docs/setu
 | [Frontend](docs/frontend.md) | UI sections and behaviour |
 | [Limitations](docs/limitations.md) | Known issues and fixes |
 
-## Author
-Sahil Katve — [GitHub](https://github.com/Sahil1576) · [LinkedIn](https://linkedin.com/in/sahilkatve)
+## College Project & Contributors
+
+**CareerLens AI — Career Readiness and Skill Gap Analytics** is a college project developed collaboratively by three students:
+
+1. **Yash Danej**
+2. **Sahil Katve** — [GitHub](https://github.com/Sahil1576) · [LinkedIn](https://linkedin.com/in/sahilkatve)
+3. **Akshar Makwane**
+
+All three students are credited as project contributors. This project represents their joint effort in building an AI-powered career readiness and skill gap analysis application.
 
 ## License
 [MIT](LICENSE)
