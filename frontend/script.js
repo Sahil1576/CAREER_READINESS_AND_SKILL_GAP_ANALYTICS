@@ -422,6 +422,166 @@ function renderObject(data, container) {
 }
 
 
+// =====================================
+// AI REPORT (MARKDOWN) RENDERING
+// =====================================
+
+// Add text with **bold**, *italic* and `code`, using safe DOM nodes only
+function appendInline(element, text) {
+
+    const pattern = /(\*\*.+?\*\*|`[^`]+`|\*[^*\s](?:[^*]*[^*\s])?\*)/g;
+
+    text.split(pattern).forEach((part, index) => {
+
+        if (!part) {
+            return;
+        }
+
+        // Odd indexes are the formatted parts
+        if (index % 2 === 0) {
+            element.append(part);
+            return;
+        }
+
+        const isBold = part.startsWith("**");
+        const tag = isBold ? "strong" : part.startsWith("`") ? "code" : "em";
+        const size = isBold ? 2 : 1;
+        const child = document.createElement(tag);
+
+        appendInline(child, part.slice(size, -size));
+        element.appendChild(child);
+
+    });
+
+}
+
+
+function renderReport(markdown, container) {
+
+    const report = createElement("div", "report");
+
+    // Show 66.66666666666666% as 66.67%
+    const lines = String(markdown)
+        .replace(/\d+\.\d{3,}(?=\s*%)/g, value => String(Number(Number(value).toFixed(2))))
+        .split(/\r?\n/);
+
+    let section = report;
+    let lists = [];          // open lists, one per indent level
+    let table = null;
+
+    const splitRow = row => row.trim().replace(/^\||\|$/g, "").split("|");
+
+    lines.forEach((raw, i) => {
+
+        const line = raw.trim();
+        let match;
+
+        // Table rows
+        if (line.startsWith("|")) {
+
+            if (/^[|\s:-]+$/.test(line)) {
+                return;
+            }
+
+            const isHead = !table;
+
+            if (isHead) {
+                const wrapper = createElement("div", "report-table");
+                table = document.createElement("table");
+                wrapper.appendChild(table);
+                section.appendChild(wrapper);
+                lists = [];
+            }
+
+            const row = table.insertRow();
+
+            splitRow(line).forEach(cell => {
+                const td = document.createElement(isHead ? "th" : "td");
+                appendInline(td, cell.trim());
+                row.appendChild(td);
+            });
+
+            return;
+        }
+
+        table = null;
+
+        // Blank lines and --- separators
+        if (!line || /^([-*_])\1{2,}$/.test(line)) {
+            return;
+        }
+
+        // Headings: each main heading starts a new section block
+        if ((match = line.match(/^(#{1,6})\s+(.*)$/))) {
+
+            const isMain = match[1].length <= 3;
+
+            if (isMain) {
+                section = createElement("section", "report-section");
+                report.appendChild(section);
+            }
+
+            const heading = document.createElement(isMain ? "h4" : "h5");
+            appendInline(heading, match[2].replace(/\*\*/g, ""));
+            section.appendChild(heading);
+            lists = [];
+            return;
+        }
+
+        // Bullet and numbered lists (with nesting)
+        if ((match = raw.match(/^(\s*)([-*+•]|\d+[.)])\s+(.*)$/))) {
+
+            const indent = match[1].length;
+            const tag = /\d/.test(match[2]) ? "ol" : "ul";
+
+            while (lists.length && indent < lists[lists.length - 1].indent) {
+                lists.pop();
+            }
+
+            let current = lists[lists.length - 1];
+
+            if (current && indent === current.indent && current.element.tagName.toLowerCase() !== tag) {
+                lists.pop();
+                current = lists[lists.length - 1];
+            }
+
+            if (!current || indent > current.indent) {
+                const element = document.createElement(tag);
+
+                if (tag === "ol") {
+                    element.start = parseInt(match[2], 10);
+                }
+
+                (current ? current.element.lastElementChild : section).appendChild(element);
+                current = { indent, element };
+                lists.push(current);
+            }
+
+            const item = document.createElement("li");
+            appendInline(item, match[3]);
+            current.element.appendChild(item);
+            return;
+        }
+
+        // A line that is only bold text is a sub-heading
+        if ((match = line.match(/^\*\*([^*]+)\*\*:?$/))) {
+            section.appendChild(createElement("h5", "", match[1].replace(/:$/, "")));
+            lists = [];
+            return;
+        }
+
+        const paragraph = document.createElement("p");
+        appendInline(paragraph, line);
+        section.appendChild(paragraph);
+        lists = [];
+
+    });
+
+    container.appendChild(report);
+
+}
+
+
 // Main render function
 function displayResults(data) {
 
@@ -443,13 +603,7 @@ function displayResults(data) {
 
         } catch {
 
-            analysisResult.appendChild(
-                createElement(
-                    "div",
-                    "result-field-value",
-                    data
-                )
-            );
+            renderReport(data, analysisResult);
 
             resultsSection.classList.remove("hidden");
 

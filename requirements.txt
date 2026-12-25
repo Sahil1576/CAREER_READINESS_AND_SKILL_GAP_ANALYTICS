@@ -6,6 +6,7 @@ langchain-community
 
 langchain-mistralai
 langchain-groq
+langchain-google-genai
 
 fastapi
 uvicorn

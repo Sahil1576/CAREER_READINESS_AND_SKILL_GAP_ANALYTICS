@@ -2,6 +2,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 import os
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_groq import ChatGroq
 from .skill_matcher import skill_matcher_details
 from .tfidf_similarity import overall_match_score
@@ -11,7 +12,12 @@ from langchain_core.prompts import ChatPromptTemplate
 from LogHandler.custome_exception import CustomException
 
 # Initiate LLM
-llm = ChatGroq(model=os.getenv("GROQ_MODEL_NAME"))
+llm = ChatGoogleGenerativeAI(
+    model=os.getenv("GEMINI_MODEL_NAME"),
+    temperature=0.2,
+    max_traies=2,
+    timeout=120
+)
 
 
 def analyze_resume(
@@ -55,7 +61,7 @@ def analyze_resume(
             "overall_similarity_score": similarity_score
         })
 
-        return response.content
+        return response.text
 
     except Exception as e:
         raise CustomException(e)

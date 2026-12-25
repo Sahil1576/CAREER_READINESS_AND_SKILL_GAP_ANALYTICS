@@ -47,7 +47,7 @@ def skill_matcher_details(
         # Calculate match skill, missing skill and percentage
         match_skills = list(set(job_skills) & set(resume_skills))
         missing_skills = list(set(job_skills) - set(resume_skills))
-        match_skill_percentage = (len(match_skills) / len(job_skills)) * 100
+        match_skill_percentage = round((len(match_skills) / len(job_skills)) * 100,2)
 
         return (
             resume_skills,
