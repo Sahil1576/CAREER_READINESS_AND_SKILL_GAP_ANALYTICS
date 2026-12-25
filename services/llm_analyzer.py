@@ -50,7 +50,7 @@ def analyze_resume(
         chain = prompt | llm
 
         # Invoke chain to generate full summary of answer
-        response = chain.invoke({
+        for chunk in chain.stream({
             "jd_text": job_description,
             "resume_text": resume_description,
             "jd_skills": jd_skills,
@@ -59,9 +59,11 @@ def analyze_resume(
             "missing_skills": missing_skills,
             "skill_match_percentage": match_skill_percentage,
             "overall_similarity_score": similarity_score
-        })
+        }) : 
+            if chunk.text:
+                yield chunk.text
 
-        return response.text
+        # return response.text
 
     except Exception as e:
         raise CustomException(e)

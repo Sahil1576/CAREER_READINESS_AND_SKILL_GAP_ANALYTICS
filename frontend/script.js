@@ -4,7 +4,7 @@
 
 // Direct file:// opens use local FastAPI; server-hosted UI uses same origin.
 const LOCAL_API_BASE = "http://127.0.0.1:8000";
-const API_URL = window.location.protocol === "file:"
+const API_URL = window.location.protocol === "file:" || window.location.port === "5500"
     ? `${LOCAL_API_BASE}/api/analyze`
     : "/api/analyze";
 
@@ -712,42 +712,60 @@ analysisForm.addEventListener("submit", async (event) => {
         });
 
 
-        const data = await response.json();
-
-
-        // Handle API errors
+        // Handle validation errors returned as JSON before streaming starts.
         if (!response.ok) {
-
             let message = "Unable to analyze resume.";
-
-            if (typeof data.detail === "string") {
-
-                message = data.detail;
-
-            } else if (Array.isArray(data.detail)) {
-
-                message = data.detail
-                    .map(error => error.msg || "Invalid input")
-                    .join("; ");
-            }
-
+            try {
+                const errorData = await response.json();
+                if (typeof errorData.detail === "string") {
+                    message = errorData.detail;
+                } else if (Array.isArray(errorData.detail)) {
+                    message = errorData.detail.map(e => e.msg || "Invalid input").join("; ");
+                }
+            } catch (_) { /* Keep default error message. */ }
             throw new Error(message);
         }
-
-
-        // Validate response
-        if (data.status !== "success") {
-
-            throw new Error(
-                data.message || "Analysis was not successful."
-            );
+        if (!response.body) {
+            throw new Error("This browser does not support response streaming.");
         }
 
+        // Display each new chunk as the model generates its answer.
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder("utf-8");
+        let fullText = "";
+        let renderScheduled = false;
+        resultsSection.classList.remove("hidden");
+        resultsSection.scrollIntoView({ behavior: "smooth" });
+        loadingSection.classList.add("hidden");
 
-        // Display analysis
-        displayResults(data.analysis);
+        function updateReport() {
+            renderScheduled = false;
+            analysisResult.replaceChildren();
+            // Completion marker is for backend verification, not the UI.
+            const visibleText = fullText.replace(/\[REPORT_COMPLETE\]/g, "");
+            renderReport(visibleText, analysisResult);
+        }
+        function scheduleRender() {
+            if (!renderScheduled) {
+                renderScheduled = true;
+                requestAnimationFrame(updateReport);
+            }
+        }
 
-
+        while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            fullText += decoder.decode(value, { stream: true });
+            scheduleRender();
+        }
+        fullText += decoder.decode();
+        updateReport();
+        if (!fullText.trim()) {
+            throw new Error("The server returned an empty analysis.");
+        }
+        if (fullText.includes("Error: Resume analysis failed.")) {
+            throw new Error("Resume analysis failed while streaming. Please try again.");
+        }
     } catch (error) {
 
         console.error("Analysis Error:", error);

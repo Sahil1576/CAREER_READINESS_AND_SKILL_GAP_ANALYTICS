@@ -1,5 +1,4 @@
 import os
-import json
 import tempfile
 import logging
 
@@ -14,7 +13,7 @@ from fastapi import (
     HTTPException
 )
 
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -45,15 +44,25 @@ app = FastAPI(
 )
 
 
-# Local development: allow file:// (Origin: null) and common local dev servers.
-# Do not allow null origins on a public production deployment.
+# ==========================================
+# CORS CONFIGURATION
+# ==========================================
+
+# Local development only.
+# Do not allow null origins in public production.
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["null", "http://127.0.0.1:5500", "http://localhost:5500"],
+    allow_origins=[
+        "null",
+        "http://127.0.0.1:5500",
+        "http://localhost:5500"
+    ],
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
     allow_credentials=False,
 )
+
 
 # ==========================================
 # STATIC FILES
@@ -168,50 +177,50 @@ def analyze_candidate(
             temp_path = temp_file.name
 
         # ----------------------------------
-        # Run Resume Analysis
+        # Stream Resume Analysis
         # ----------------------------------
 
-        result = analyze_resume(
-            resume_path=temp_path,
-            jd_text=jd_text
-        )
-
-        # ----------------------------------
-        # Convert LLM Response to JSON
-        # ----------------------------------
-
-        if isinstance(result, str):
-
-            cleaned_result = result.strip()
-
-            # Remove Markdown JSON code fences
-            if cleaned_result.startswith("```"):
-
-                lines = cleaned_result.splitlines()
-
-                if lines and lines[0].startswith("```"):
-                    lines = lines[1:]
-
-                if lines and lines[-1].strip() == "```":
-                    lines = lines[:-1]
-
-                cleaned_result = "\n".join(lines).strip()
+        def generate_stream():
 
             try:
-                result = json.loads(cleaned_result)
 
-            except json.JSONDecodeError:
-                result = cleaned_result
+                yield from analyze_resume(
+                    resume_path=temp_path,
+                    jd_text=jd_text
+                )
+
+            except Exception:
+
+                logger.exception(
+                    "Resume streaming failed"
+                )
+
+                yield (
+                    "\n\nError: Resume analysis failed. "
+                    "Please try again."
+                )
+
+            finally:
+
+                # Delete temporary resume after streaming
+                if temp_path and os.path.exists(temp_path):
+
+                    try:
+                        os.remove(temp_path)
+
+                    except OSError:
+                        logger.exception(
+                            "Failed to delete temporary resume."
+                        )
 
         # ----------------------------------
-        # Return Response to Frontend
+        # Return Streaming Response
         # ----------------------------------
 
-        return {
-            "status": "success",
-            "message": "Resume analyzed successfully.",
-            "analysis": result
-        }
+        return StreamingResponse(
+            generate_stream(),
+            media_type="text/plain; charset=utf-8"
+        )
 
     except HTTPException:
         raise
@@ -230,18 +239,8 @@ def analyze_candidate(
     finally:
 
         # ----------------------------------
-        # Delete Temporary Resume
+        # Close Uploaded File
         # ----------------------------------
-
-        if temp_path and os.path.exists(temp_path):
-
-            try:
-                os.remove(temp_path)
-
-            except OSError:
-                logger.exception(
-                    "Failed to delete temporary resume."
-                )
 
         resume.file.close()
 
